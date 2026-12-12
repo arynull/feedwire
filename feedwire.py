@@ -105,7 +105,7 @@ def parse_feed(data):
     """Parse RSS or Atom bytes into an ordered list of {guid, title, link}."""
     probe = (
         data.lower() if isinstance(data, (bytes, bytearray)) else data.lower().encode()
-    )
+    ).replace(b"\x00", b"")
     if b"<!doctype" in probe or b"<!entity" in probe:
         raise ValueError("feed rejected: inline DTD/ENTITY not allowed")
     root = ET.fromstring(data)  # nosec B314
@@ -209,9 +209,8 @@ def cmd_check(conn, args):
             continue
 
         fresh = new_items(items, row["last_guid"])
-        for item in reversed(fresh):
-            if limit is not None and printed >= limit:
-                break
+        shown = fresh if limit is None else fresh[: max(limit - printed, 0)]
+        for item in reversed(shown):
             print(f"[NEW] {name} :: {item['title']} :: {item['link']}")
             printed += 1
         total_new += len(fresh)
