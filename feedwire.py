@@ -7,6 +7,7 @@ argparse and json from the standard library only.
 """
 
 import argparse
+import http.client
 import os
 import sqlite3
 import sys
@@ -201,7 +202,7 @@ def cmd_check(conn, args):
         try:
             data, _ = fetch(row["url"])
             items = parse_feed(data)
-        except (urllib.error.URLError, OSError) as exc:
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
             print(f"ERROR fetch failed {row['url']} ({exc})")
             continue
         except (ET.ParseError, ValueError):
