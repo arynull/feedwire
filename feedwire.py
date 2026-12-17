@@ -109,7 +109,10 @@ def parse_feed(data):
     ).replace(b"\x00", b"")
     if b"<!doctype" in probe or b"<!entity" in probe:
         raise ValueError("feed rejected: inline DTD/ENTITY not allowed")
-    root = ET.fromstring(data)  # nosec B314
+    try:
+        root = ET.fromstring(data)  # nosec B314
+    except LookupError as exc:
+        raise ValueError(f"feed rejected: {exc}") from None
     items = []
     nodes = [n for n in root.iter() if _localname(n.tag) in ("item", "entry")]
     for node in nodes:
