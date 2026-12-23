@@ -21,7 +21,13 @@ so a bot can forward them to Telegram or Discord.
 
 ## Setup
 
-Requires Python 3.8+ (uses `sqlite3`, `urllib`, `xml.etree`). No installation.
+Requires Python 3.8+ (uses `sqlite3`, `urllib`, `xml.etree`).
+
+```
+pip install feedwire-cli
+```
+
+Or run from a checkout with no installation:
 
 ```
 git clone <this repo> feedwire

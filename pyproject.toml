@@ -1,11 +1,14 @@
 [project]
-name = "feedwire"
-version = "0.3.1"
+name = "feedwire-cli"
+version = "0.3.2"
 description = "RSS/Atom to Telegram/Discord forwarder core (Python stdlib only)"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.8"
 dependencies = []
+
+[project.scripts]
+feedwire = "feedwire:main"
 
 [tool.ruff]
 line-length = 88
