@@ -4,6 +4,8 @@ A tiny RSS/Atom → Telegram/Discord forwarder core written with the **Python
 standard library only** (`urllib`, `xml.etree`, `sqlite3`, `argparse`, `json`).
 There are no third-party dependencies and nothing to `pip install`.
 
+![feedwire demo](assets/demo.gif)
+
 `feedwire` keeps a local SQLite database (`feed.db`) of the feeds you follow and
 the last item it has seen for each one. Running `check` fetches every feed,
 parses its RSS/Atom items, and prints the items that are new since the last run
